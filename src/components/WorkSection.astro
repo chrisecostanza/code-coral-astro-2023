@@ -4,6 +4,10 @@ import LivingChurch from '../images/living-church-graphic.jpg';
 import GoodSense from '../images/good-sense-graphic.jpg';
 import Creators from '../images/creators-brush-graphic.webp';
 import Rottweiler from '../images/rottweiler-graphic.webp';
+import Calregional from '../images/calregional-graphic.webp';
+import CareCenter from '../images/care-center-graphic.webp';
+import Scamper from '../images/summer-scamper-graphic.webp';
+import DTM from '../images/design-to-market-graphic.webp';
 ---
 
 <div id="work">
@@ -23,6 +27,15 @@ import Rottweiler from '../images/rottweiler-graphic.webp';
       </div>
 
       <div class="work-item">
+        <a href="https://designtomarket.com" target="_blank" rel="noopener">
+          <Image src={DTM} alt="Design To Market Graphic" width="825" height="470" />
+        </a>
+        <p>Designed & Developed: Code Coral</p>
+        <h3><a href="https://designtomarket.com" target="_blank" rel="noopener">Design To Market</a></h3>
+        <p>Wordpress</p>
+      </div>
+
+      <div class="work-item">
         <a href="https://creatorsbrush.com" target="_blank" rel="noopener">
           <Image src={Creators} alt="Creator's Brush" width="825" height="470" loading="eager" />
         </a>
@@ -32,13 +45,29 @@ import Rottweiler from '../images/rottweiler-graphic.webp';
       </div>
 
       <div class="work-item">
+        <a href="https://calregional.com" target="_blank" rel="noopener">
+          <Image src={Calregional} alt="Calregional Graphic" width="825" height="470" />
+        </a>
+        <p>Designed & Developed: Code Coral</p>
+        <h3><a href="https://calregional.com" target="_blank" rel="noopener">Calregional</a></h3>
+        <p>Wordpress</p>
+      </div>
+
+      <div class="work-item">
+        <a href="https://carecenterinfo.com" target="_blank" rel="noopener">
+          <Image src={CareCenter} alt="Care Center Graphic" width="825" height="470" />
+        </a>
+        <p>Designed & Developed: Code Coral</p>
+        <h3><a href="https://carecenterinfo.com" target="_blank" rel="noopener">Care Center Info</a></h3>
+        <p>Wordpress with Elementor</p>
+      </div>
+
+      <div class="work-item">
         <a href="https://goodsensemovement.org" target="_blank" rel="noopener">
           <Image src={GoodSense} alt="Good Sense Graphic" width="825" height="470" />
         </a>
         <p>Designed: <a href="https://brianmaierjr.com" target="_blank" rel="noopener">Brian Maier Jr.</a> & Developed: Code Coral</p>
-        <h3>
-          <a href="https://goodsensemovement.org" target="_blank" rel="noopener">Good Sense Movement</a>
-        </h3>
+        <h3><a href="https://goodsensemovement.org" target="_blank" rel="noopener">Good Sense Movement</a></h3>
         <p>Wordpress</p>
       </div>
 
@@ -50,15 +79,32 @@ import Rottweiler from '../images/rottweiler-graphic.webp';
         <h3><a href="https://rottweilerrescuefoundation.org/" target="_blank" rel="noopener">Rottweiler Rescue Foundation</a></h3>
         <p>Wordpress</p>
       </div>
+
+      <div class="work-item">
+        <a href="https://summerscamper5k.com" target="_blank" rel="noopener">
+          <Image src={Scamper} alt="Summer Scamper 5k Graphic" width="825" height="470" />
+        </a>
+        <p>Designed & Developed: Code Coral</p>
+        <h3><a href="https://summerscamper5k.com" target="_blank" rel="noopener">HLCC Summer Scamper 5k</a></h3>
+        <p>Wordpress</p>
+      </div>
     </div>
   </div>
 </div>
 
 <style>
 	#work {
-		margin-bottom: 110px;
+		margin-bottom: 60px;
     scroll-margin-top: 115px;
+    text-align: center;
 	}
+
+  @media (width >= 768px) {
+    #work {
+      margin-bottom: 110px;
+      text-align: left;
+    }
+  }
 
 	#work h2 {
 		margin-bottom: 40px;
@@ -84,6 +130,7 @@ import Rottweiler from '../images/rottweiler-graphic.webp';
     height: auto;
     border: 1px solid var(--light-gray);
     border-radius: 7px;
+    margin-bottom: 10px;
   }
 
   .work-item h3 a {
@@ -100,16 +147,11 @@ import Rottweiler from '../images/rottweiler-graphic.webp';
   }
 
   .work-item p {
-    font-size: 21px;
-    margin: 0 0 9px 0;
-  }
-
-  .work-item p:first-child {
-    margin-bottom: 10px;
+    font-size: 18px;
+    margin: 0 0 10px 0;
   }
 
   .work-item p:last-child {
-    font-size: 20px;
     margin-bottom: 0;
   }
 </style>

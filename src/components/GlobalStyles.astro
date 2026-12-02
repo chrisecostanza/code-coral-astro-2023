@@ -1,8 +1,9 @@
 <style is:global>
 	:root {
-		--body-font: "Raleway", sans-serif;
+		--body-font: "Montserrat", sans-serif;
     --weight-regular: 400;
     --weight-medium: 500;
+    --weight-semibold: 600;
 		--black: #000;
 		--white: #fff;
 		--charcoal: #444;
@@ -38,7 +39,13 @@
   }
 
   main {
-    margin-top: 145px;
+    margin-top: 85px;
+  }
+
+  @media (width >= 768px) {
+    main {
+      margin-top: 145px;
+    }
   }
 
   .container {
@@ -58,7 +65,7 @@
   h1,
   h2,
   h3 {
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-semibold);
   }
 
   h1 {
