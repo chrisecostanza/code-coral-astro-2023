@@ -8,7 +8,7 @@ const { title } = Astro.props;
 import { GoogleAnalytics } from 'astro-analytics';
 import SquareLogo from '../images/code-coral-logo-square.png';
 import { SEO } from "astro-seo";
-import '@fontsource-variable/raleway';
+import '@fontsource-variable/montserrat';
 import GlobalStyles from '../components/GlobalStyles.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -25,7 +25,7 @@ import Footer from '../components/Footer.astro';
 
     <SEO
       title={title}
-      description="Web Designer, Front-end Developer and Friend - Hi! I'm Chris Costanza. I design & build my clients sweet looking, fast websites from Cincinnati, Ohio."
+      description="Code Coral designs and develops fast, custom websites for businesses and organizations. Specializing in WordPress, web development and website design in Cincinnati, Ohio."
       openGraph={{
         basic: {
           title: title,
@@ -41,7 +41,7 @@ import Footer from '../components/Footer.astro';
         meta: [
           { name: "twitter:image", content: SquareLogo.src },
           { name: "twitter:title", content: title },
-          { name: "twitter:description", content: "Web Designer, Front-end Developer and Friend - Hi! I'm Chris Costanza. I design & build my clients sweet looking, fast websites from Cincinnati, Ohio." },
+          { name: "twitter:description", content: "Code Coral designs and develops fast, custom websites for businesses and organizations. Specializing in WordPress, web development and website design in Cincinnati, Ohio." },
         ],
       }}
     />
