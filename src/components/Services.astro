@@ -1,0 +1,78 @@
+<div id="services-section">
+  <div class="container">
+    <div style="max-width: 900px; margin-bottom: 40px;">
+      <h2>How I Serve Your Business</h2>
+      <p>My job is to make your life easier by helping you accomplish your online goals.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-item">
+        <span>01</span>
+        <h3>Custom Website Design</h3>
+        <p>I create beautiful and functional designs that enhance your brand and user experience.</p>
+      </div>
+      <div class="service-item">
+        <span>02</span>
+        <h3>Custom Website Development</h3>
+        <p>I build websites from scratch to optimize performance and long-term sustainability.</p>
+      </div>
+      <div class="service-item">
+        <span>03</span>
+        <h3>Website Optimization</h3>
+        <p>I optimize websites for search engines with performance and SEO best practices.</p>
+      </div>
+      <div class="service-item">
+        <span>04</span>
+        <h3>Ongoing Support</h3>
+        <p>I provide ongoing maintenance to ensure your website remains up-to-date and secure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #services-section {
+    margin-top: 35px;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  @media (width >= 768px) {
+    #services-section {
+      margin-bottom: 100px;
+      text-align: left;
+    }
+  }
+
+  #services-section p {
+    width: 100%;
+  }
+
+  #services-section .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media (width >= 768px) {
+    #services-section .services-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  #services-section .service-item {
+    background-color: var(--lighter-gray);
+    padding: 20px;
+  }
+
+  #services-section .service-item span {
+    font-weight: var(--weight-semibold);
+    display: block;
+    margin-bottom: 8px;
+    color: var(--orange);
+  }
+
+  #services-section .service-item p {
+    font-size: 1.0625rem;
+  }
+</style>
