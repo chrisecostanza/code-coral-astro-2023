@@ -100,16 +100,27 @@ import DTM from '../images/design-to-market-graphic.webp';
   }
 
   .work-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     justify-content: center;
-    grid-gap: 60px 100px;
+    gap: 60px;
   }
 
   @media (width >= 768px) {
     .work-grid {
-      grid-template-columns: 1fr 1fr;
+      gap: 60px 80px;
+    }
+  }
+
+  .work-item {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  @media (width >= 768px) {
+    .work-item {
+      max-width: calc(50% - 40px);
     }
   }
 
