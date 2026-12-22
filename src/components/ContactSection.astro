@@ -9,10 +9,6 @@
         <label for="fullname">Full Name</label>
         <input type="text" name="fullname" id="fullname" aria-labelledby="fullname" required />
       </div>
-      <!-- <div>
-        <label for="lname">Last Name</label>
-        <input type="text" name="lname" id="lname" aria-labelledby="lname" required />
-      </div> -->
       <div>
         <label for="email">Email</label>
         <input type="email" name="email" id="email" aria-labelledby="email" required />
@@ -40,7 +36,7 @@
         <textarea name="details" id="details" aria-labelledby="details"></textarea>
       </div>
       <div>
-        <button type="submit" class="btn"><span>Talk To You Soon!</span></button>
+        <button type="submit" class="btn">Talk To You Soon!</button>
       </div>
     </form>
   </div>
@@ -50,8 +46,9 @@
 	#contact {
 		text-align: center;
     max-width: 750px;
-    margin: 0 auto 70px;
+    margin: 0 auto;
     scroll-margin-top: 115px;
+    padding: 60px 0;
 	}
 
   form {
@@ -113,15 +110,7 @@
 
   form button[type="submit"] {
     appearance: none;
-    background: none;
-    border: none;
     cursor: pointer;
-  }
-
-  .contactContent button[type="submit"]:hover,
-  .contactContent button[type="submit"]:focus {
-    background-color: var(--btn-bg-hover);
-    color: var(--btn-text-hover);
-    cursor: pointer;
+    font-family: var(--body-font);
   }
 </style>

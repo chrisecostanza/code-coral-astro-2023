@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Quote from '../images/icon-quote-orange.svg';
+---
+
+<div id="reviews">
+  <div class="container">
+    <div class="review-wrapper">
+        <div>
+            <Image src={Quote} alt="Quote Icon" width="25" height="20" />
+        </div>
+        <div>
+            <p>Chris does amazing work! We're so grateful to have him overseeing our website and web design. He brings professionalism, expertise, and attention to detail that is truly helpful. He also is personable and shows care for the client, which we greatly appreciate. We highly recommend Chris and Code Coral!</p>
+            <p class="reviewer">Living Church</p>
+        </div>
+    </div>
+
+    <div class="text-center">
+      <a href="https://www.google.com/search?sca_esv=f3ba5baed450d56f&sxsrf=AKL5yDg4-SmujLaH_uiDXhcgvBlbmULBxA%3A1797871358912&q=Code%20Coral&stick=H4sIAAAAAAAAAONgU1I1qDBLTTU3TLZItjAySku2TEyyMqgwMkq0SEwxTE1KNTFINEuzXMTK5ZyfkqrgnF-UmAMAE4RHcjYAAAA&mat=CRFjkSppQkg9&ved=2ahUKEwjPjszd-OSYAxX8_skDHXngDWUQrMcEegQIQhAC#mpd=~4415852454089941777/customers/reviews" class="btn" target="_blank" rel="noopener">More reviews on Google</a>
+    </div>
+  </div>
+</div>
+
+<style>
+	#reviews {
+        padding-top: 70px;
+        padding-bottom: 70px;
+	}
+
+	.review-wrapper {
+		display: flex;
+		align-items: flex-start;
+        padding: 32px;
+        background-color: var(--mint);
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto 32px;
+	}
+
+	.review-wrapper div:first-child {
+		margin-right: 17px;
+	}
+
+	.review-wrapper p {
+		margin-bottom: 20px;
+	}
+
+	.reviewer {
+		font-weight: var(--weight-medium);
+        margin-bottom: 0;
+	}
+</style>
