@@ -1,0 +1,337 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+const faqs = [
+  {
+    question: "What if I don't know what style I want?",
+    answer:
+      "You don't need to arrive with a finished vision. We'll look at a few examples together, talk through what you like and dislike, and use that to choose a direction.",
+  },
+  {
+    question: 'Can you work with my existing logo and brand colors?',
+    answer:
+      "Yes. Share any logos, fonts, colors, or brand guidelines you already use. We'll talk about what to keep and where the website needs a little more flexibility.",
+  },
+  {
+    question: 'When will I get to give feedback?',
+    answer:
+      "I prefer to start with a homepage design and you’ll weigh in on the visual direction and review that design before I move on to the rest of the website. Each page design will be sent to you for review as each are completed.",
+  },
+  {
+    question: 'Can you redesign my existing website?',
+    answer:
+      "Yes. We’ll start with what works today, what frustrates visitors, and where your current design no longer fits. That helps us decide what to keep and what to change. Providing a fresh design that puts a smile on your face!",
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer,
+    },
+  })),
+};
+---
+
+<Layout title="Custom Website Design - Code Coral">
+	<main class="design">
+        <!-- Design Hero -->
+		<section>
+            <div class="container">
+                <div class="design-hero-grid">
+                    <div class="design-hero-content">
+                        <h1>A custom website design starts with a conversation.</h1>
+                        <p>Before I design a page, I take time to learn about your business, what you want your website to achieve, and what feels right for your brand and audience.</p>
+                        <a href="/contact/" class="btn">Let's talk design</a>
+                    </div>
+                    <div class="explore-hero-grid">
+                        <p class="kicker">The First Conversation</p>
+                        <h2>What we'll explore</h2>
+                        <div class="explore-hero-step">
+                            <span>01</span>
+                            <div>
+                                <p>Your goals</p>
+                                <p>What should your website help you achieve?</p>
+                            </div>
+                        </div>
+                        <div class="explore-hero-step">
+                            <span>02</span>
+                            <div>
+                                <p>Your audience</p>
+                                <p>Who's visiting, and what do they need?</p>
+                            </div>
+                        </div>
+                        <div class="explore-hero-step">
+                            <span>03</span>
+                            <div>
+                                <p>Your taste</p>
+                                <p>Which sites feel right to you, and why?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design Process -->
+        <section id="design-process">
+            <div class="container">
+                <h2>The Process: How we'll design your site together</h2>
+                <p class="subheading">You'll have a say in the direction before I refine the details.</p>
+                <div class="design-process-grid">
+                    <div class="design-process-step">
+                        <span>01</span>
+                        <h3>Initial concepts</h3>
+                        <p>I create initial design concepts based on our conversation.</p>
+                    </div>
+                    <div class="design-process-step">
+                        <span>02</span>
+                        <h3>Feedback</h3>
+                        <p>You provide feedback and direction for refinement.</p>
+                    </div>
+                    <div class="design-process-step">
+                        <span>03</span>
+                        <h3>Final design</h3>
+                        <p>I refine the design until it meets your vision and goals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What We Design -->
+        <section id="what-we-design">
+            <div class="container">
+                <div class="what-we-design-grid">
+                    <div>
+                        <p class="kicker">What we can design</p>
+                        <h2>A website shaped around your needs</h2>
+                        <p>Whether you're starting from scratch or rethinking what you have, we'll decide which pages and design details matter most for your project.</p>
+                    </div>
+                    <div>
+                        <div class="what-we-design-item">
+                            <h3>Pages and navigation</h3>
+                            <p>Plan the pages visitors need and make it easy to find the next step.</p>
+                        </div>
+                        <div class="what-we-design-item">
+                            <h3>Visual direction</h3>
+                            <p>Choose colors, typography, and imagery that reflect your brand.</p>
+                        </div>
+                        <div class="what-we-design-item">
+                            <h3>Mobile layouts</h3>
+                            <p>Consider how the design reads and works on smaller screens.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section id="faqs">
+            <div class="container">
+                <div class="text-center">
+                    <h2>Design questions before we start</h2>
+                    <p>A few things you might be wondering before reaching out.</p>
+                </div>
+                <div class="faqs-wrapper">
+                    {faqs.map(({ question, answer }) => (
+                        <div class="faq-item">
+                            <h3 class="faq-question"><span>Q: </span>{question}</h3>
+                            <p class="faq-answer">{answer}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <ContactSection />
+	</main>
+</Layout>
+
+<style>
+	.design-hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 60px 80px;
+        padding-bottom: 60px;
+    }
+
+    @media (width >= 768px) {
+        .design-hero-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (width >= 1200px) {
+        .design-hero-grid {
+            grid-template-columns: auto 480px;
+        }
+    }
+
+    .design-hero-content {
+        text-align: center;
+    }
+
+    @media (width >= 768px) {
+        .design-hero-content {
+            text-align: left;
+        }
+    }
+
+    .design-hero-content p {
+        margin-bottom: 32px;
+        font-size: 1.1875rem;
+    }
+
+    .explore-hero-grid {
+        background-color: var(--orange-opaque);
+        padding: 32px 28px;
+        border-radius: 4px;
+        border: 1px solid var(--black);
+    }
+
+    .explore-hero-grid h2 {
+        font-size: 1.5625rem;
+    }
+
+    .explore-hero-step {
+        display: grid;
+        grid-template-columns: 14px auto;
+        grid-gap: 16px;
+        align-items: start;
+        border-top: 1px solid var(--black);
+        padding-top: 16px;
+        margin-bottom: 16px;
+    }
+
+    .explore-hero-step span {
+        width: 14px;
+        display: block;
+        font-weight: bold;
+        font-size: 0.8125rem;
+        line-height: 1;
+        color: var(--orange);
+        margin-top: 4px;        
+    }
+
+    .explore-hero-step p {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .explore-hero-step p:first-child {
+        font-weight: var(--weight-bold);
+    }
+
+    .explore-hero-step p:last-child {
+        font-size: 0.9375rem;
+    }
+
+    #design-process {
+        background-color: var(--mint);
+        padding-bottom: 60px;
+        padding-top: 60px;
+    }
+
+    #design-process .subheading {
+        margin-bottom: 32px;
+    }
+
+    .design-process-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 24px;
+    }
+
+    @media (width >= 768px) {
+        .design-process-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (width >= 1200px) {
+        .design-process-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .design-process-grid .design-process-step {
+        background-color: var(--white);
+        padding: 16px 10px;
+        border-radius: 4px;
+    }
+
+    @media (width >= 768px) {
+        .design-process-grid .design-process-step {
+            padding: 24px;
+        }
+    }
+
+    .design-process-grid .design-process-step span {
+        width: 14px;
+        display: block;
+        font-weight: bold;
+        font-size: 0.8125rem;
+        line-height: 1;
+        color: var(--orange);
+        margin-bottom: 12px;
+    }
+
+    .design-process-grid .design-process-step p {
+        margin: 0;
+        font-size: 0.9375rem;
+    }
+
+    .design-process-grid .design-process-step h3 {
+        font-size: 1.3125rem;
+        font-weight: var(--weight-bold);
+        margin-bottom: 12px;
+    }
+
+    .what-we-design-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 30px 80px;
+        padding-bottom: 60px;
+        padding-top: 60px;
+    }
+
+    @media (width >= 768px) {
+        .what-we-design-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 60px 80px;
+        }
+    }
+
+    @media (width >= 1200px) {
+        .what-we-design-grid {
+            grid-template-columns: 480px auto;
+        }
+    }
+
+    .what-we-design-item {
+        border-bottom: 1px solid var(--black);
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .what-we-design-item:last-child {
+        border-bottom: none;
+    }
+
+    .what-we-design-item h3 {
+        font-size: 1.125rem;
+        margin-bottom: 7px;
+    }
+
+    .what-we-design-item p {
+        margin-bottom: 0;
+        font-size: 1rem;
+    }
+</style>
