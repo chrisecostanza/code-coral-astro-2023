@@ -68,18 +68,31 @@
   }
 
   h1 {
-    font-size: 3.3125rem;
-    margin: 0 0 24px;
+    font-size: 2.8125rem;
+    margin: 0 0 32px;
+  }
+
+  @media (width >= 768px) {
+    h1 {
+      font-size: 3.3125rem;
+    }
   }
 
   h2 {
-    font-size: 2.125rem;
+    font-size: 2rem;
     margin: 0 0 20px;
+  }
+
+  @media (width >= 768px) {
+    h2 {
+      font-size: 2.125rem;
+    }
   }
 
   h3 {
     font-size: 1.4375rem;
     margin: 0 0 12px;
+    line-height: 1.2;
   }
 
   a {
@@ -119,22 +132,6 @@
   .btn:hover {
     background-color: var(--orange-opaque);
   }
-
-  /* .btn span {
-    text-decoration: underline;
-    background: linear-gradient(to right, var(--orange), var(--red));
-    background-clip: text;
-    -webkit-background-clip: text;
-    text-fill-color: transparent;
-    text-decoration-color: var(--orange);
-  }
-
-  .btn span:hover {
-    background: linear-gradient(to left, var(--orange), var(--red));
-    background-clip: text;
-    -webkit-background-clip: text;
-    text-fill-color: transparent;
-  } */
 
   .btn::before {
     content: "<";

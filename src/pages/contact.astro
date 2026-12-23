@@ -9,49 +9,53 @@ import Layout from '../layouts/Layout.astro';
                 <div>
                     <h1>Tell me about your project</h1>
                     <p>Planning a new website, updating an existing one, or already have a design ready to build? Tell me what you have in mind.</p>
-                    <div>
+                    <div class="contact-next-steps">
                         <h3>What happens next</h3>
                         <p>I'll reply by email to set up a meeting to talk through your goals and the next steps.</p>
                     </div>
                 </div>
                 <div>
                     <div class="contact-form-wrapper">
-                        <h2>Project enquiry</h2>
+                        <h2>Project inquiry</h2>
                         <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thanks">
                             <input type="hidden" name="form-name" value="contact" />
                             <div><input name="bot-field" /></div>
-                            <div>
-                                <label for="fullname">Full Name</label>
-                                <input type="text" name="fullname" id="fullname" aria-labelledby="fullname" required />
+                            <div class="contact-form-row">
+                                <div>
+                                    <label for="fullname">Full Name</label>
+                                    <input type="text" name="fullname" id="fullname" aria-labelledby="fullname" required />
+                                </div>
+                                <div>
+                                    <label for="email">Email</label>
+                                    <input type="email" name="email" id="email" aria-labelledby="email" required />
+                                </div>
+                            </div>
+                            <div class="contact-form-row">
+                                <div>
+                                    <label for="type">Project Type</label>
+                                    <select name="type[]" id="type" aria-labelledby="type">
+                                    <option value="">Select a Project Type</option>
+                                    <option value="design">Website Design</option>
+                                    <option value="development">Website Development</option>
+                                    <option value="both">Both</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="budget">Project Budget</label>
+                                    <select name="budget[]" id="budget" aria-labelledby="budget">
+                                    <option value="">Select a Budget</option>
+                                    <option value="$0-5k">$0-5k</option>
+                                    <option value="$5-15k">$5-15k</option>
+                                    <option value="$15k+">$15k+</option>
+                                    </select>
+                                </div>
                             </div>
                             <div>
-                                <label for="email">Email</label>
-                                <input type="email" name="email" id="email" aria-labelledby="email" required />
-                            </div>
-                            <div>
-                                <label for="type">Project Type</label>
-                                <select name="type[]" id="type" aria-labelledby="type">
-                                <option value="">Select a Project Type</option>
-                                <option value="design">Website Design</option>
-                                <option value="development">Website Development</option>
-                                <option value="both">Both</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="budget">Project Budget</label>
-                                <select name="budget[]" id="budget" aria-labelledby="budget">
-                                <option value="">Select a Budget</option>
-                                <option value="$0-5k">$0-5k</option>
-                                <option value="$5-15k">$5-15k</option>
-                                <option value="$15k+">$15k+</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="details">Additional Details...</label>
+                                <label for="details">Additional Project Details Or Questions</label>
                                 <textarea name="details" id="details" aria-labelledby="details"></textarea>
                             </div>
-                            <div>
-                                <button type="submit" class="btn">Talk To You Soon!</button>
+                            <div class="text-center">
+                                <button type="submit" class="btn">Send inquiry</button>
                             </div>
                         </form>
                     </div>
@@ -64,14 +68,66 @@ import Layout from '../layouts/Layout.astro';
 <style>
 	.contact-grid {
         display: grid;
-        grid-template-columns: auto 700px;
+        grid-template-columns: 1fr;
         grid-gap: 60px 70px;
     }
-    
+
+    @media (width >= 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (width >= 1200px) {
+        .contact-grid {
+            grid-template-columns: auto 680px;
+        }
+    }
+
+    .contact-next-steps {
+        background-color: var(--mint);
+        padding: 20px;
+    }
+
+    .contact-next-steps p {
+        margin-bottom: 0;
+        font-size: 1.0625rem;
+    }
+
+    .contact-form-wrapper {
+        background-color: var(--orange-opaque);
+        padding: 32px 20px;
+        margin-bottom: 100px;
+        border-radius: 4px;
+    }
+
+    /* @media (width >= 768px) {
+        .contact-form-wrapper {
+            padding: 32px 10px;
+        }
+    } */
+
+    .contact-form-wrapper h2 {
+        font-size: 1.5625rem;
+    }
+
     form {
         max-width: 650px;
         width: 100%;
         margin: 0 auto;
+        container-type: inline-size;
+    }
+
+    .contact-form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        column-gap: 20px;
+    }
+
+    @container (width >= 450px) {
+        .contact-form-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     form input[name="bot-field"] {
@@ -110,7 +166,7 @@ import Layout from '../layouts/Layout.astro';
     }
 
     form textarea {
-        height: 120px;
+        height: 175px;
         line-height: 1.2;
         padding: 10px;
     }
