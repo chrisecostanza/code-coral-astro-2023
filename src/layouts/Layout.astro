@@ -12,6 +12,47 @@ import '@fontsource-variable/montserrat';
 import GlobalStyles from '../components/GlobalStyles.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const siteUrl = Astro.site?.toString() ?? Astro.url.origin;
+const organizationId = `${siteUrl}#organization`;
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: 'Code Coral',
+      url: siteUrl,
+      logo: new URL(SquareLogo.src, siteUrl).href,
+      description:
+        'Custom website design and development in Cincinnati, Ohio. Code Coral builds fast, modern websites with custom WordPress development, ecommerce, and more.',
+      founder: {
+        '@type': 'Person',
+        name: 'Chris Costanza',
+      },
+      areaServed: [
+        {
+          '@type': 'City',
+          name: 'Cincinnati',
+        },
+        {
+          '@type': 'Country',
+          name: 'United States',
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: 'Code Coral',
+      publisher: {
+        '@id': organizationId,
+      },
+      inLanguage: 'en-US',
+    },
+  ],
+};
 ---
 
 <!DOCTYPE html>
@@ -22,6 +63,7 @@ import Footer from '../components/Footer.astro';
 		<link rel="icon" type="image/svg+xml" href="/code-coral-favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
 
     <SEO
       title={title}
